@@ -1,0 +1,29 @@
+3561. Resulting String After Adjacent Removals
+
+Example 1:
+Input: s = "abc"
+Output: "c"
+Explanation:Remove "ab" from the string, leaving "c" as the remaining string.No further operations are possible. 
+            Thus, the resulting string after all possible removals is "c".
+
+class Solution {
+public:
+    string resultingString(string s) {
+        string st = "";
+
+        for (char c : s) {
+            if (!st.empty()) {
+                int diff = abs(c - st.back());
+
+                if (diff == 1 || diff == 25) {
+                    st.pop_back();
+                    continue;
+                }
+            }
+
+            st.push_back(c);
+        }
+
+        return st;
+    }
+};
